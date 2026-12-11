@@ -30,7 +30,8 @@ Add a provider (once) and the certification:
 
 - `code` is the provider's **official exam code** (AWS `SAP-C02`, Microsoft `AZ-104`). It is optional: leave it out when the provider has none — Google Cloud, for example — and the title is shown instead. Never invent or abbreviate a code.
 - `title` is the official name. If it already contains the level (Google's "Professional Cloud Architect"), it is shown as written without repeating the level.
-- `status`: `live` (open), `soon` (in preparation) or `planned` (roadmap). Only `live` needs `bank`, `exam`, `questions`, `storageKey`.
+- `status`: `live` (open), `soon` (in preparation), `planned` (roadmap) or `maintenance` (bank kept but practice and mock exams paused). `live` and `maintenance` need `bank`, `exam`, `questions`, `storageKey`.
+- **Maintenance.** Set a certification's `status` to `maintenance` to lock it: the shelf, catalog and search show it as "Under maintenance", `#/study/<id>` and `#/exam/<id>` redirect to the certification page, and a banner appears on the library. The banner and certification-page text come from the top-level `"maintenance": {"title", "message"}` in `catalog.json`. Learners' progress (`storageKey`) is untouched. To reopen, replace the bank files, update `questions`/`updated`, and set `status` back to `live`.
 - `level` must be one of `levels`; its position sets the height of the book on the shelf. Optional `spine` is a shorter title for the book spine.
 - `color`/`ink`: binding colour and lettering of the provider's books (keep contrast ≥ 4.5:1).
 - Languages shown on the site come from `bank.translations` (EN + each key).

@@ -76,6 +76,15 @@ kbd{font:500 11px var(--sans);border:1px solid var(--line-2);border-bottom-width
 .pill{display:inline-flex;align-items:center;font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
 .pill.soon{background:var(--brass-soft);color:var(--brass)}
 .pill.live{background:var(--good-bg);color:var(--good)}
+.pill.maintenance{background:var(--brand-soft);color:var(--brand)}
+/* Maintenance: status "maintenance" in catalog.json pauses a bank; banner text comes from catalog.json "maintenance". */
+.maint-banner{display:flex;gap:14px;align-items:flex-start;margin:28px 0 -36px;padding:16px 18px;border:1px solid color-mix(in srgb,var(--brand) 35%,transparent);border-left:4px solid var(--brand);border-radius:12px;background:var(--brand-soft);color:var(--ink)}
+.maint-banner>.svg-icon{flex:none;width:22px;height:22px;margin-top:2px;color:var(--brand)}
+.maint-banner b{display:block;color:var(--brand);margin-bottom:2px}
+.maint-banner p{margin:0;line-height:1.5}
+.spine.maintenance{filter:saturate(.3) brightness(.92);opacity:.72}
+.row.maintenance .row-tab{opacity:.45}
+.cover.paused{filter:saturate(.35);opacity:.8}
 
 /* Top navigation */
 .nav{position:sticky;top:0;z-index:15;height:var(--nav);display:flex;align-items:center;gap:28px;padding:0 max(24px,calc((100vw - 1240px)/2));background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -494,6 +503,7 @@ dialog h2:focus{outline:none}
   .facts div:nth-child(n+3){border-top:1px solid var(--line)}
 }
 @media(max-width:760px){
+  .maint-banner{margin:16px 0 8px}
   :root{--nav:58px}
   body{font-size:15px}
   .nav{gap:10px;padding:0 14px}

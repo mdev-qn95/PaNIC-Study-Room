@@ -40,7 +40,10 @@ systemDark.addEventListener?.('change', applyTheme);
 const providerOf = c => CAT.provider(c.provider);
 /* Languages come from the bank files a certification declares: EN source plus each translation. */
 const languages = c => ['EN', ...Object.keys(c.bank?.translations || {}).map(l => l.toUpperCase())];
-const statusLabel = {live:'Open', soon:'In preparation', planned:'Planned'};
+const statusLabel = {live:'Open', soon:'In preparation', planned:'Planned', maintenance:'Under maintenance'};
+const NOTICE_DEFAULT = {title:'Under maintenance', message:'This question bank is being refreshed. Practice and mock exams are paused until the new questions are ready.'};
+const notice = () => ({...NOTICE_DEFAULT, ...(CAT.NOTICE || {})});
+const maintenanceBanner = () => CAT.paused().length ? `<div class="maint-banner" role="status">${icon('lock')}<div><b>${esc(notice().title)}</b><p>${esc(notice().message)}</p></div></div>` : '';
 /* `code` is the provider's official exam code and is optional — never invent one. Without it, the short or full title stands in. */
 const label = c => c.code || c.title;
 /* Official names that already contain the level (Google's "Professional Cloud Architect") are shown as written. */
@@ -54,11 +57,11 @@ function spine(c, i) {
     ${last ? '<span class="ribbon" aria-hidden="true"></span>' : ''}
     ${c.verified ? `<svg class="spine-seal" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${SEAL}"/><path d="m9 12 2 2 4-4" fill="none" stroke="var(--c)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ''}
     <span class="spine-text">${c.code ? `<b>${esc(c.code)}</b><span>${esc(c.spine || c.title)}</span>` : `<b class="name">${esc(c.spine || c.title)}</b>`}</span>
-    <span class="spine-foot">${c.status === 'live' ? (done ? `${done}%` : icon('book')) : c.status === 'soon' ? icon('clock') : ''}</span>
+    <span class="spine-foot">${c.status === 'live' ? (done ? `${done}%` : icon('book')) : c.status === 'soon' ? icon('clock') : c.status === 'maintenance' ? icon('lock') : ''}</span>
   </a>`;
 }
 function shelf() {
-  return `<div class="shelf" role="list" aria-label="Certification shelf">${CAT.PROVIDERS.map(p => { const certs = CAT.CERTS.filter(c => c.provider === p.id); return `<div class="shelf-group" role="listitem"><div class="books">${certs.map(spine).join('')}</div><div class="plank"><span>${esc(p.short)}</span><small>${certs.filter(c => c.status === 'live').length ? `${certs.filter(c => c.status === 'live').length} open` : 'coming'}</small></div></div>`; }).join('')}</div>`;
+  return `<div class="shelf" role="list" aria-label="Certification shelf">${CAT.PROVIDERS.map(p => { const certs = CAT.CERTS.filter(c => c.provider === p.id); return `<div class="shelf-group" role="listitem"><div class="books">${certs.map(spine).join('')}</div><div class="plank"><span>${esc(p.short)}</span><small>${certs.filter(c => c.status === 'live').length ? `${certs.filter(c => c.status === 'live').length} open` : certs.some(c => c.status === 'maintenance') ? 'maintenance' : 'coming'}</small></div></div>`; }).join('')}</div>`;
 }
 function ring(value, total, size = 76, label = '') {
   const r = size / 2 - 6, len = 2 * Math.PI * r, p = Math.min(1, total ? value / total : 0);
@@ -107,15 +110,16 @@ function renderHome() {
         <li><b>Review mistakes</b><span>Incorrect answers collect in one place so you can return to them later.</span></li>
         <li><b>Sit a mock exam</b><span>Timed, shuffled and graded only when you submit — like the real thing.</span></li>
       </ol>
-      <a class="primary" href="#/cert/${live[0].id}">Start with ${esc(label(live[0]))} ${icon('arrow')}</a>
+      ${live.length ? `<a class="primary" href="#/cert/${live[0].id}">Start with ${esc(label(live[0]))} ${icon('arrow')}</a>` : `<p class="muted">${icon('lock')} ${esc(notice().title)} — check back soon.</p>`}
     </aside>`;
   $('viewHome').innerHTML = `
   <div class="page">
+    ${maintenanceBanner()}
     <section class="hero">
       <div class="hero-copy">
         <h1>Pick a certification.<br>Practise until it sticks.</h1>
         <p>Exam-style questions with explanations, timed mock exams and optional Vietnamese translation. Free, no account — your progress stays in this browser.</p>
-        <p class="hero-facts"><span><b>${total}</b> questions</span><span><b>${live.length}</b> open now</span><span><b>${CAT.PROVIDERS.length}</b> providers on the shelf</span></p>
+        <p class="hero-facts"><span><b>${total}</b> questions</span><span><b>${live.length}</b> open now</span>${CAT.paused().length ? `<span><b>${CAT.paused().length}</b> under maintenance</span>` : ''}<span><b>${CAT.PROVIDERS.length}</b> providers on the shelf</span></p>
       </div>
       ${panel}
     </section>
@@ -146,10 +150,10 @@ function renderPlannedCert(c) {
   $('viewCert').innerHTML = `<div class="page narrow">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Library</a>${icon('right')}<span>${esc(p.short)}</span>${icon('right')}<span aria-current="page">${esc(label(c))}</span></nav>
     <section class="cert-hero" style="--c:${p.color};--on:${p.ink}">
-      <div class="cover ghosted"><span>${esc(p.short)}</span>${c.code ? `<strong>${esc(c.code)}</strong><em>${esc(c.title)}</em>` : `<strong class="name">${esc(c.title)}</strong>`}${hasLevel(c) ? '' : `<small>${esc(c.level)}</small>`}</div>
+      <div class="cover ${c.status === 'maintenance' ? 'paused' : 'ghosted'}"><span>${esc(p.short)}</span>${c.code ? `<strong>${esc(c.code)}</strong><em>${esc(c.title)}</em>` : `<strong class="name">${esc(c.title)}</strong>`}${hasLevel(c) ? '' : `<small>${esc(c.level)}</small>`}</div>
       <div class="cert-intro"><span class="pill ${c.status}">${statusLabel[c.status]}</span><h1>${hasLevel(c) ? `${esc(c.title)}${verified(c)}` : `${esc(c.title)} <span class="h1-level">${esc(c.level)}${verified(c)}</span>`}</h1><p>${esc(c.summary)}</p>
-        <p class="muted">${c.status === 'soon' ? `This question bank is being prepared. It will appear on the shelf as soon as it is ready.${c.guide ? ' Meanwhile, the study guide is open to read.' : ''}` : `${esc(p.name)} certifications are on the roadmap. The study room will open once a verified question bank is available.`}</p>
-        <div class="actions">${c.guide ? `<a class="primary" href="#/guide/${c.id}">${icon('book')} Read the study guide</a>` : ''}${siblings.map(s => `<a class="ghost" href="#/cert/${s.id}">Study ${esc(label(s))} meanwhile</a>`).join('')}</div>
+        <p class="muted">${c.status === 'maintenance' ? `<b>${esc(notice().title)}.</b> ${esc(notice().message)}` : c.status === 'soon' ? `This question bank is being prepared. It will appear on the shelf as soon as it is ready.${c.guide ? ' Meanwhile, the study guide is open to read.' : ''}` : `${esc(p.name)} certifications are on the roadmap. The study room will open once a verified question bank is available.`}</p>
+        <div class="actions">${c.guide ? `<a class="primary" href="#/guide/${c.id}">${icon('book')} Read the study guide</a>` : ''}${siblings.filter(s => s.id !== c.id).map(s => `<a class="ghost" href="#/cert/${s.id}">Study ${esc(label(s))} meanwhile</a>`).join('')}</div>
       </div>
     </section>${footer()}</div>`;
 }
@@ -206,7 +210,7 @@ function renderProgress() {
   const goal = STORE.prefs().goal, days = STORE.recentDays(7 * 18), streak = STORE.streak(), totalAnswers = Object.values(STORE.activity().days).reduce((n, d) => n + d.n, 0);
   const pad = (() => { const [y, m, d] = days[0].key.split('-').map(Number); return (new Date(y, m - 1, d).getDay() + 6) % 7; })();
   const best = (() => { let b = 0, run = 0; days.forEach(d => { run = d.n ? run + 1 : 0; b = Math.max(b, run); }); return b; })();
-  const certs = CAT.live().map(c => ({c, s:STORE.summary(c)}));
+  const certs = [...CAT.live(), ...CAT.paused()].map(c => ({c, s:STORE.summary(c)}));
   $('viewProgress').innerHTML = `<div class="page narrow">
     <h1 class="page-title">My progress</h1>
     <section class="progress-top">
@@ -216,7 +220,7 @@ function renderProgress() {
     </section>
     <section class="panel"><h2>Activity</h2><div class="heat-wrap"><div class="heat" style="--pad:${pad}" aria-label="Answers per day, last 18 weeks">${days.map((d, i) => `<i class="lvl-${!d.n ? 0 : d.n >= goal ? 3 : d.n >= goal / 2 ? 2 : 1}" ${i === 0 ? `style="grid-row-start:${pad + 1}"` : ''} title="${fmtDate(d.key)}: ${d.n} answers"></i>`).join('')}</div></div>
       <div class="heat-legend"><span>Less</span><i class="lvl-0"></i><i class="lvl-1"></i><i class="lvl-2"></i><i class="lvl-3"></i><span>Goal met</span></div></section>
-    <section class="panel"><h2>Certifications</h2><div class="rows compact">${certs.map(({c, s}) => { const p = providerOf(c), done = s ? pct(s.answered, s.total) : 0, last = s?.exams?.at(-1); return `<a class="row live" href="#/cert/${c.id}" style="--c:${p.color}"><span class="row-tab"></span><span class="row-main ${c.code ? '' : 'no-code'}">${c.code ? `<span class="row-code">${esc(c.code)}${verified(c)}</span>` : ''}<span class="row-title">${titleHtml(c)}${c.code ? '' : verified(c)}</span></span><span class="row-meta">${s?.answered ? `${s.answered}/${s.total}` : 'Not started'}${last ? `<small>Last exam ${pct(last.score, last.total)}%</small>` : ''}</span><span class="row-progress"><span class="bar"><i style="width:${done}%"></i></span><small>${done}%</small></span><span class="row-go">${icon('right')}</span></a>`; }).join('')}</div></section>
+    <section class="panel"><h2>Certifications</h2><div class="rows compact">${certs.map(({c, s}) => { const p = providerOf(c), done = s ? pct(s.answered, s.total) : 0, last = s?.exams?.at(-1); return `<a class="row ${c.status}" href="#/cert/${c.id}" style="--c:${p.color}"><span class="row-tab"></span><span class="row-main ${c.code ? '' : 'no-code'}">${c.code ? `<span class="row-code">${esc(c.code)}${verified(c)}</span>` : ''}<span class="row-title">${titleHtml(c)}${c.code ? '' : verified(c)}</span></span><span class="row-meta">${s?.answered ? `${s.answered}/${s.total}` : 'Not started'}${last ? `<small>Last exam ${pct(last.score, last.total)}%</small>` : ''}</span><span class="row-progress"><span class="bar"><i style="width:${done}%"></i></span><small>${done}%</small></span><span class="row-go">${icon('right')}</span></a>`; }).join('')}</div></section>
     ${footer()}</div>`;
   $('viewProgress').querySelectorAll('[data-goal]').forEach(b => b.onclick = () => { STORE.setPref('goal', +b.dataset.goal); renderProgress(); toast(`Daily goal set to ${b.dataset.goal} answers.`); });
 }

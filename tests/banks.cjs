@@ -1,4 +1,4 @@
-/* Validates every live certification's bank against data schema 2 and exercises scoring.
+/* Validates every certification bank (live or under maintenance) against data schema 2 and exercises scoring.
    Run: node tests/banks.cjs   — this is the gate for adding any new certification. */
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),ctx={window:{}};vm.createContext(ctx);
@@ -7,7 +7,7 @@ const core=ctx.window.PanicCore, read=f=>JSON.parse(fs.readFileSync(path.join(ro
 const catalog=read('data/catalog.json'), TYPES=['single','multiple','classification'];
 const str=(v,where)=>assert.ok(typeof v==='string'&&v.trim(),`${where}: expected non-empty text`);
 let total=0;
-for(const cert of catalog.certifications.filter(c=>c.status==='live')){
+for(const cert of catalog.certifications.filter(c=>c.bank)){
   const dir=`data/certs/${cert.id}/`, src=read(dir+cert.bank.source), at=q=>`${cert.id} #${q.id}`;
   assert.equal(src.schema,2,`${cert.id}: schema`);assert.equal(src.certification,cert.id);assert.equal(src.language,'en');
   const domains=src.domains||[], names=new Set(domains.map(d=>d.name));
@@ -46,4 +46,4 @@ for(const cert of catalog.certifications.filter(c=>c.status==='live')){
   total+=qs.length;
 }
 const f=read('data/certs/ccar-f/questions.en.json').questions;assert.equal(f[58].source,60);assert.equal(f.at(-1).source,148);
-console.log(`PASS: ${total} questions across ${catalog.certifications.filter(c=>c.status==='live').length} banks match schema 2 — types, domains, answers, translations, scoring and exam sampling.`);
+console.log(`PASS: ${total} questions across ${catalog.certifications.filter(c=>c.bank).length} banks match schema 2 — types, domains, answers, translations, scoring and exam sampling.`);

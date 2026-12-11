@@ -1,6 +1,10 @@
 {
  "schema": 2,
  "about": "Providers and certifications shown in PaNIC Study Room. 'code' is the provider's official exam code and is optional — leave it out when the provider has none (e.g. Google Cloud); never invent one. Question banks live in data/certs/<id>/. See docs/adding-certifications.md.",
+ "maintenance": {
+  "title": "Question banks under maintenance",
+  "message": "The practice question banks are being refreshed with updated material. Practice and mock exams are paused until the new banks are ready. Your saved progress is kept in this browser."
+ },
  "levels": [
   "Foundational",
   "Fundamentals",
@@ -53,7 +57,7 @@
    "title": "Claude Certified Associate",
    "spine": "Associate",
    "level": "Foundations",
-   "status": "live",
+   "status": "maintenance",
    "summary": "Your starting point for foundational Claude knowledge.",
    "updated": "2026-11-22",
    "questions": 193,
@@ -78,7 +82,7 @@
    "title": "Claude Certified Developer",
    "spine": "Developer",
    "level": "Foundations",
-   "status": "live",
+   "status": "maintenance",
    "summary": "A foundation for building applications with Claude.",
    "updated": "2026-11-17",
    "questions": 97,
@@ -116,7 +120,7 @@
    "title": "Claude Certified Architect",
    "spine": "Architect",
    "level": "Foundations",
-   "status": "live",
+   "status": "maintenance",
    "summary": "Core architectural thinking, agent workflows and tool integration.",
    "updated": "2026-10-30",
    "questions": 147,
@@ -141,7 +145,7 @@
    "title": "Claude Certified Architect",
    "spine": "Architect",
    "level": "Professional",
-   "status": "live",
+   "status": "maintenance",
    "summary": "Design, integrate, evaluate and operate Claude solutions with confidence.",
    "updated": "2026-11-11",
    "questions": 161,

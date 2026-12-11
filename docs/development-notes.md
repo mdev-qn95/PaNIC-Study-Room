@@ -20,6 +20,11 @@ A study room for AI and cloud certifications: practice questions with explanatio
 - Planned AWS/Microsoft/Google entries are roadmap placeholders; edit them in the catalog.
 
 
+## Maintenance mode (December 2026)
+
+- All four question banks (CCAO-F, CCDV-F, CCAR-F, CCAR-P) are set to `status: "maintenance"` while new banks are prepared. Practice and mock-exam routes redirect to the certification page, which shows the notice; the library shows a banner. Notice text: top-level `maintenance` in `data/catalog.json`.
+- Progress is untouched. Reopen a certification by replacing its bank and setting `status` back to `live`. The CCDV-P study guide stays open.
+
 ## Data schema 2 (November 2026)
 
 - All certification data is JSON under `data/` with one shared schema; the code holds no certification-specific names, keys or rules. See `docs/adding-certifications.md`.
