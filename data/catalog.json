@@ -51,16 +51,15 @@
  "certifications": [
   {
    "id": "ccao-f",
-   "verified": true,
    "provider": "anthropic",
    "code": "CCAO-F",
    "title": "Claude Certified Associate",
    "spine": "Associate",
    "level": "Foundations",
-   "status": "maintenance",
+   "status": "live",
    "summary": "Your starting point for foundational Claude knowledge.",
-   "updated": "2026-11-22",
-   "questions": 193,
+   "updated": "2026-12-13",
+   "questions": 150,
    "bank": {
     "source": "questions.en.json",
     "translations": {
@@ -72,7 +71,7 @@
     "minutes": 120,
     "note": "Practice preset: 60 questions in 120 minutes. This is not an official exam specification."
    },
-   "storageKey": "panic-ccaof-v2"
+   "storageKey": "panic-ccaof-v3"
   },
   {
    "id": "ccdv-f",

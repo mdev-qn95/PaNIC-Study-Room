@@ -25,7 +25,7 @@ A study room for AI and cloud certifications: practice questions with explanatio
 - All four question banks (CCAO-F, CCDV-F, CCAR-F, CCAR-P) are set to `status: "maintenance"` while new banks are prepared. Practice and mock-exam routes redirect to the certification page, which shows the notice; the library shows a banner. Notice text: top-level `maintenance` in `data/catalog.json`.
 - Progress is untouched. Reopen a certification by replacing its bank and setting `status` back to `live`.
 - 13 Dec 2026: CCDV-P opened with a 150-question bank (122 single, 28 multiple answer), Vietnamese translation, 8 exam-guide domains, mock preset 70 questions / 120 minutes, storage key `panic-ccdvp-v1`. No credit line, at the author's request. Explanations are the rationale followed by one line per option (A–E); blank lines in an explanation now render as separate paragraphs.
-- 13 Dec 2026: CCDV-F reopened with a new 150-question bank (EN + VI, 8 domains). New storage key `panic-ccdvf-v2` because the questions changed; the old `verified` badge was removed. Banks of this shape are converted with `python3 -I scripts/import-bank.py RAW.json <cert-id>`.
+- 13 Dec 2026: CCDV-F reopened with a new 150-question bank (EN + VI, 8 domains). New storage key `panic-ccdvf-v2` because the questions changed; the old `verified` badge was removed. CCAO-F reopened the same way (150 questions, 6 domains, storage key `panic-ccaof-v3`, `verified` removed). Banks of this shape are converted with `python3 -I scripts/import-bank.py RAW.json <cert-id>`.
 
 ## Data schema 2 (November 2026)
 
