@@ -151,16 +151,15 @@
   },
   {
    "id": "ccar-p",
-   "verified": true,
    "provider": "anthropic",
    "code": "CCAR-P",
    "title": "Claude Certified Architect",
    "spine": "Architect",
    "level": "Professional",
-   "status": "maintenance",
+   "status": "live",
    "summary": "Design, integrate, evaluate and operate Claude solutions with confidence.",
-   "updated": "2026-11-11",
-   "questions": 161,
+   "updated": "2026-12-13",
+   "questions": 150,
    "bank": {
     "source": "questions.en.json",
     "translations": {
@@ -172,7 +171,7 @@
     "questions": 63,
     "minutes": 120
    },
-   "storageKey": "panic-ccarp-v1"
+   "storageKey": "panic-ccarp-v2"
   },
   {
    "id": "aws-sap",
