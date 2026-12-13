@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<script src="/assets/js/site.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Đang sắp lại kệ · PaNIC Study Room</title>
+<meta name="description" content="PaNIC Study Room tạm đóng trong lúc cập nhật bộ đề ôn tập.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b1015">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
+<style>
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/bvp-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/bvp-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/bvp-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/bvp-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/bvp-vietnamese-400.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/bvp-vietnamese-500.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/bvp-vietnamese-600.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/bvp-vietnamese-700.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+:root{
+  --desk:#2b1015;--desk-2:#3d161d;--paper:#ebe4cf;--paper-line:#c9bfa3;--ink:#2a2320;--ink-soft:#6a5f55;
+  --stamp:#4a3fa0;--brass:#c9a35c;--brass-deep:#8c6a2c;--wine:#781923;--on-desk:#f2e6cb;--on-desk-soft:#c8b79a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  min-height:100svh;color:var(--on-desk);font:400 17px/1.6 'Be Vietnam Pro',system-ui,sans-serif;
+  background:
+    radial-gradient(120% 90% at 30% 20%,var(--desk-2) 0,transparent 60%),
+    radial-gradient(140% 120% at 100% 100%,#1b080c 0,transparent 55%),
+    var(--desk);
+  display:grid;place-items:center;padding:clamp(24px,5vw,64px) clamp(18px,5vw,64px);overflow-x:hidden;
+}
+/* Leather grain: a fine, static noise so the desk reads as a surface, not a flat fill. */
+body:before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;width:min(1080px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(40px,7vw,96px);align-items:center}
+
+/* ---------- Left: the notice ---------- */
+.brand{display:flex;align-items:center;gap:12px;color:var(--on-desk);text-decoration:none;margin-bottom:clamp(28px,5vh,56px)}
+.brand img{width:36px;height:36px;border-radius:9px;box-shadow:0 0 0 1px #ffffff1f}
+.brand span{font:600 15px/1.2 'Be Vietnam Pro',sans-serif;letter-spacing:.01em}
+.brand b{font:600 17px/1 Fraunces,serif;color:var(--brass);margin-right:4px}
+h1{font:400 clamp(44px,6.4vw,84px)/.98 Fraunces,Georgia,serif;font-variation-settings:'opsz' 144,'SOFT' 50;letter-spacing:-.025em;margin:0 0 28px;color:var(--on-desk);text-wrap:balance}
+.lede{max-width:34ch;font-size:clamp(17px,1.5vw,19px);color:var(--on-desk);margin:0 0 14px}
+.en{max-width:44ch;font-size:15px;line-height:1.55;color:var(--on-desk-soft);margin:0 0 34px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:40ch}
+.facts li{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:15px;color:var(--on-desk-soft)}
+.facts svg{width:20px;height:20px;margin-top:2px;color:var(--brass)}
+.facts b{color:var(--on-desk);font-weight:500}
+
+/* ---------- Right: the book pocket and its date slip ---------- */
+.desk-item{position:relative;justify-self:center;width:min(440px,100%)}
+.pocket{position:relative;transform:rotate(-2.5deg);padding-top:70px}
+.slip{
+  position:relative;z-index:1;background:var(--paper);color:var(--ink);border-radius:3px;padding:22px 24px 128px;
+  box-shadow:0 1px 0 #fff8 inset,0 24px 40px -18px #000c,0 2px 6px #0006;
+  animation:rise .9s cubic-bezier(.2,.8,.2,1) both;
+}
+.slip:before{content:'';position:absolute;top:0;left:28px;bottom:0;border-left:1.5px solid #b5404c66}
+.slip header{display:flex;justify-content:space-between;align-items:baseline;padding-left:18px;margin-bottom:18px}
+.slip h2{font:600 22px/1.2 Fraunces,serif;margin:0;font-variation-settings:'opsz' 36}
+.slip header small{font-size:12.5px;color:var(--ink-soft)}
+.rows{list-style:none;margin:0;padding:0 0 0 18px}
+.rows li{display:grid;grid-template-columns:96px 1fr;align-items:center;height:36px;font-size:14.5px;border-bottom:1px solid var(--paper-line)}
+.rows li:first-child{border-top:1px solid var(--paper-line)}
+.rows time{font:500 13px/1 'Be Vietnam Pro',sans-serif;color:var(--stamp);opacity:.75;transform:rotate(-2deg);letter-spacing:.04em}
+.rows span{color:var(--ink)}
+.rows li.out span{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:#b5404c99}
+.reopen{padding:14px 0 0 18px;font-size:14px;color:var(--ink-soft)}
+.reopen b{color:var(--ink);font-weight:600}
+/* The pocket: a kraft envelope glued inside the back cover. The slip sits in it. */
+.envelope{position:absolute;left:-14px;right:-14px;bottom:-26px;height:140px;z-index:2;border-radius:2px 2px 6px 6px;
+  background:linear-gradient(180deg,#c9a676,#b8915c);box-shadow:0 -1px 0 #ffffff40 inset,0 18px 30px -16px #000d;
+  clip-path:polygon(0 18%,8% 0,92% 0,100% 18%,100% 100%,0 100%)}
+.envelope:after{content:'PaNIC Study Room';position:absolute;left:0;right:0;bottom:22px;text-align:center;font:600 13px/1 Fraunces,serif;color:#6b4a22;letter-spacing:.08em;opacity:.8}
+
+/* The stamp impression: the one moment the page performs. */
+.impression{position:absolute;z-index:3;pointer-events:none;color:var(--stamp);mix-blend-mode:multiply;text-align:center;
+  border:3px solid currentColor;border-radius:10px;padding:8px 16px 9px;font:700 30px/1 'Be Vietnam Pro',sans-serif;letter-spacing:.06em;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.55' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.55' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.impression small{display:block;font:600 11px/1.3 'Be Vietnam Pro',sans-serif;letter-spacing:.12em;margin-top:5px}
+.impression.main{top:92px;right:6px;transform:rotate(-11deg);animation:stamp .5s .75s cubic-bezier(.3,1.6,.5,1) both}
+.impression.visit{font-size:17px;border-width:2px;padding:6px 10px;opacity:.85;animation:stamp .35s cubic-bezier(.3,1.6,.5,1) both}
+
+/* The rubber stamp itself: a real control. Pressing it stamps the slip again. */
+.stamp-tool{position:absolute;z-index:4;right:-18px;top:-30px;width:92px;height:118px;border:0;padding:0;background:none;cursor:pointer;
+  transform:rotate(9deg);transform-origin:50% 90%;transition:transform .18s ease;-webkit-tap-highlight-color:transparent}
+.stamp-tool svg{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 12px #0009)}
+.stamp-tool:hover{transform:rotate(4deg) translateY(-4px)}
+.stamp-tool:active,.stamp-tool.press{transform:rotate(0) translateY(14px) scale(.97)}
+.stamp-tool:focus-visible{outline:2px solid var(--brass);outline-offset:6px;border-radius:12px}
+.hint{position:absolute;right:86px;top:-4px;font-size:13px;color:var(--on-desk-soft);white-space:nowrap;transform:rotate(-2.5deg)}
+.hint svg{width:34px;height:18px;vertical-align:-4px;margin-left:4px;color:var(--brass)}
+
+footer{grid-column:1/-1;font-size:13px;color:#a89275;margin-top:clamp(8px,3vh,24px)}
+footer a{color:var(--on-desk-soft)}
+
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes stamp{0%{opacity:0;transform:rotate(var(--r,-11deg)) scale(1.9)}60%{opacity:1}100%{opacity:1;transform:rotate(var(--r,-11deg)) scale(1)}}
+@media (prefers-reduced-motion:reduce){.slip,.impression.main,.impression.visit{animation:none}.stamp-tool{transition:none}}
+
+@media (max-width:860px){
+  body{place-items:start center}
+  main{grid-template-columns:1fr;gap:56px}
+  .brand{margin-bottom:28px}
+  .lede,.en,.facts{max-width:none}
+  .desk-item{width:min(400px,100%);margin:0 auto 40px}
+}
+@media (max-width:420px){
+  .slip{padding:18px 16px 128px}.rows li{grid-template-columns:78px 1fr;font-size:13.5px}
+  .impression.main{font-size:24px;right:-4px}
+  .stamp-tool{width:76px;height:98px;right:-6px}.hint{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <section aria-labelledby="title">
+    <a class="brand" href="/" aria-label="PaNIC Study Room"><img src="/assets/favicon.svg?v=3" alt=""><span><b>PaNIC</b>Study Room</span></a>
+    <h1 id="title">Thư viện đang sắp lại kệ.</h1>
+    <p class="lede">Các bộ đề ôn tập đang được thay mới, nên PaNIC Study Room tạm đóng cửa. Khi sách về đúng chỗ, trang sẽ tự mở lại.</p>
+    <p class="en" lang="en">The study room is closed while its question banks are being replaced. It reopens on its own once everything is back on the shelf.</p>
+    <ul class="facts">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span><b>Tiến độ của bạn vẫn còn.</b> Câu đã làm, câu đánh dấu và chuỗi ngày học được giữ trong trình duyệt này.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7a8 8 0 1 1-1 9M5 3v5h5"/></svg><span><b>Không cần làm gì thêm.</b> Quay lại đúng địa chỉ này là vào học được ngay khi trang mở.</span></li>
+    </ul>
+  </section>
+
+  <div class="desk-item">
+    <p class="hint" aria-hidden="true">Đóng thử một dấu<svg viewBox="0 0 34 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 12c9-9 19-9 28-3m0 0-5-4m5 4-6 2"/></svg></p>
+    <button class="stamp-tool" id="stampTool" type="button" aria-label="Đóng dấu lên phiếu">
+      <svg viewBox="0 0 92 118" aria-hidden="true">
+        <defs>
+          <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#6e3b1f"/><stop offset=".45" stop-color="#a5643a"/><stop offset="1" stop-color="#5a2e17"/></linearGradient>
+          <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8c6a2c"/><stop offset=".5" stop-color="#e3c27f"/><stop offset="1" stop-color="#8c6a2c"/></linearGradient>
+        </defs>
+        <ellipse cx="46" cy="22" rx="20" ry="19" fill="url(#wood)"/>
+        <path d="M38 36h16l4 38H34z" fill="url(#wood)"/>
+        <rect x="22" y="72" width="48" height="12" rx="3" fill="url(#metal)"/>
+        <rect x="14" y="84" width="64" height="22" rx="3" fill="#2d2420"/>
+        <rect x="16" y="104" width="60" height="7" rx="2" fill="#4a3fa0"/>
+        <ellipse cx="40" cy="15" rx="7" ry="4" fill="#fff" opacity=".18"/>
+      </svg>
+    </button>
+    <div class="pocket">
+      <article class="slip" id="slip" aria-label="Phiếu ghi ngày của các bộ đề">
+        <header><h2>Phiếu hạn trả</h2></header>
+        <ol class="rows" id="rows">
+          <li class="out"><time>13 THG 12</time><span>CCAO-F · Associate</span></li>
+          <li class="out"><time>13 THG 12</time><span>CCDV-F · Developer</span></li>
+          <li class="out"><time>13 THG 12</time><span>CCDV-P · Developer</span></li>
+          <li class="out"><time>13 THG 12</time><span>CCAR-F · Architect</span></li>
+          <li class="out"><time>13 THG 12</time><span>CCAR-P · Architect</span></li>
+        </ol>
+        <p class="reopen">Ngày mở lại: <b id="reopen">sẽ báo trên trang này</b></p>
+        <div class="impression main" role="img" aria-label="Dấu: Tạm đóng cửa">TẠM ĐÓNG<small>ĐANG SẮP LẠI KỆ</small></div>
+      </article>
+      <div class="envelope" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <footer>PaNIC Study Room · Trang ôn thi cá nhân, không liên kết với Anthropic, AWS, Microsoft hay Google.</footer>
+</main>
+<script>
+(() => {
+  const cfg = window.PANIC_SITE || {};
+  if (cfg.reopen) document.getElementById('reopen').textContent = cfg.reopen;
+
+  /* The slip lists the certifications on the shelf, read from the same catalog the study room uses. */
+  const months = ['THG 1','THG 2','THG 3','THG 4','THG 5','THG 6','THG 7','THG 8','THG 9','THG 10','THG 11','THG 12'];
+  const stampDate = iso => { const [, m, d] = (iso || '').split('-').map(Number); return d ? `${d} ${months[m - 1]}` : ''; };
+  fetch('/data/catalog.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(cat => {
+    const certs = (cat?.certifications || []).filter(c => c.bank).slice(0, 6);
+    if (!certs.length) return;
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    document.getElementById('rows').innerHTML = certs.map(c => `<li class="out"><time>${esc(stampDate(c.updated))}</time><span>${esc(c.code || c.title)} · ${esc(c.spine || c.level)}</span></li>`).join('');
+  }).catch(() => {});
+
+  /* Pressing the rubber stamp leaves a "visited" mark with today's date somewhere on the slip. */
+  const slip = document.getElementById('slip'), tool = document.getElementById('stampTool');
+  let count = 0;
+  tool.addEventListener('click', () => {
+    tool.classList.add('press'); setTimeout(() => tool.classList.remove('press'), 160);
+    const now = new Date(), mark = document.createElement('div');
+    const r = (Math.random() * 30 - 15).toFixed(1);
+    mark.className = 'impression visit';
+    mark.style.setProperty('--r', `${r}deg`);
+    mark.style.transform = `rotate(${r}deg)`;
+    mark.style.left = `${8 + Math.random() * 52}%`;
+    mark.style.top = `${70 + Math.random() * Math.max(40, slip.offsetHeight - 260)}px`;
+    mark.innerHTML = `ĐÃ GHÉ<small>${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}</small>`;
+    mark.setAttribute('aria-hidden', 'true');
+    slip.appendChild(mark);
+    if (++count > 8) slip.querySelector('.impression.visit')?.remove(), count--;
+  });
+})();
+</script>
+</body>
+</html>

@@ -20,6 +20,11 @@ A study room for AI and cloud certifications: practice questions with explanatio
 - Planned AWS/Microsoft/Google entries are roadmap placeholders; edit them in the catalog.
 
 
+## Site-wide maintenance page (December 2026)
+
+- `assets/js/site.js` is the switch: `maintenance: true` sends every visit to `/maintenance.html`; `false` opens the study room and sends anyone on the maintenance page back to `/`. Optional `reopen` text (e.g. `"20/12/2026"`) shows as the reopening date. The file and the page are served `no-cache`, so a change applies on the next visit after deploy.
+- The page is a library date-due slip in a book pocket; the slip lists the certifications from `data/catalog.json`, and pressing the rubber stamp leaves a dated "Đã ghé" mark.
+
 ## Maintenance mode (December 2026)
 
 - All four question banks (CCAO-F, CCDV-F, CCAR-F, CCAR-P) are set to `status: "maintenance"` while new banks are prepared. Practice and mock-exam routes redirect to the certification page, which shows the notice; the library shows a banner. Notice text: top-level `maintenance` in `data/catalog.json`.
