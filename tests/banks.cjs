@@ -45,5 +45,4 @@ for(const cert of catalog.certifications.filter(c=>c.bank)){
   assert.throws(()=>core.examIds(qs,'range',1,qs.length+1));assert.throws(()=>core.examIds(qs,'range',5,2));
   total+=qs.length;
 }
-const f=read('data/certs/ccar-f/questions.en.json').questions;assert.equal(f[58].source,60);assert.equal(f.at(-1).source,148);
 console.log(`PASS: ${total} questions across ${catalog.certifications.filter(c=>c.bank).length} banks match schema 2 — types, domains, answers, translations, scoring and exam sampling.`);

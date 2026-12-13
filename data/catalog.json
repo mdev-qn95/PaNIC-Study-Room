@@ -132,10 +132,10 @@
    "title": "Claude Certified Architect",
    "spine": "Architect",
    "level": "Foundations",
-   "status": "maintenance",
+   "status": "live",
    "summary": "Core architectural thinking, agent workflows and tool integration.",
-   "updated": "2026-10-30",
-   "questions": 147,
+   "updated": "2026-12-13",
+   "questions": 150,
    "bank": {
     "source": "questions.en.json",
     "translations": {
@@ -147,7 +147,7 @@
     "minutes": 120,
     "note": "Practice preset: 60 questions in 120 minutes. This is not an official exam specification."
    },
-   "storageKey": "panic-ccarf-v1"
+   "storageKey": "panic-ccarf-v2"
   },
   {
    "id": "ccar-p",
