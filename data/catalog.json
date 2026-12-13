@@ -76,16 +76,15 @@
   },
   {
    "id": "ccdv-f",
-   "verified": true,
    "provider": "anthropic",
    "code": "CCDV-F",
    "title": "Claude Certified Developer",
    "spine": "Developer",
    "level": "Foundations",
-   "status": "maintenance",
+   "status": "live",
    "summary": "A foundation for building applications with Claude.",
-   "updated": "2026-11-17",
-   "questions": 97,
+   "updated": "2026-12-13",
+   "questions": 150,
    "bank": {
     "source": "questions.en.json",
     "translations": {
@@ -98,7 +97,7 @@
     "minutes": 120,
     "note": "Practice preset: 60 questions in 120 minutes. This is not an official exam specification."
    },
-   "storageKey": "panic-ccdvf-v1"
+   "storageKey": "panic-ccdvf-v2"
   },
   {
    "id": "ccdv-p",

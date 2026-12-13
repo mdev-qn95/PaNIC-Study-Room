@@ -58,4 +58,4 @@ for(const id of ['ccar-p','ccdv-f']){
   assert.deepEqual(cues.kinds.map(k=>k.id).sort(),id==='ccdv-f'?['avoid','check','pick']:['avoid','pick']);
   if(id==='ccar-p')for(const q of read(`data/certs/${id}/questions.en.json`).questions)for(const o of q.options||[])assert.ok(!/keyword-amber|title="CHECK"/.test(highlighter.render(o.text)),`${id}: removed CHECK marks`);
 }
-console.log(`PASS: CCDV-F — all 388 choices reviewed, ${counts.pick} green / ${counts.avoid} red / ${counts.check} amber; only Apply/Keep amber, removed standalone cues plain, CCAR-P unchanged.`);
+console.log(`PASS: CCDV-F — all ${read('data/certs/ccdv-f/questions.en.json').questions.reduce((n,q)=>n+q.options.length,0)} choices reviewed, ${counts.pick} green / ${counts.avoid} red / ${counts.check} amber; only Apply/Keep amber, removed standalone cues plain, CCAR-P unchanged.`);
