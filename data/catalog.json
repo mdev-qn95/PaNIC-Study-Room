@@ -2,8 +2,8 @@
  "schema": 2,
  "about": "Providers and certifications shown in PaNIC Study Room. 'code' is the provider's official exam code and is optional — leave it out when the provider has none (e.g. Google Cloud); never invent one. Question banks live in data/certs/<id>/. See docs/adding-certifications.md.",
  "maintenance": {
-  "title": "Question banks under maintenance",
-  "message": "The practice question banks are being refreshed with updated material. Practice and mock exams are paused until the new banks are ready. Your saved progress is kept in this browser."
+  "title": "Some question banks are under maintenance",
+  "message": "These practice question banks are being refreshed with updated material. Practice and mock exams for them are paused until the new banks are ready. Your saved progress is kept in this browser."
  },
  "levels": [
   "Foundational",
@@ -107,8 +107,22 @@
    "title": "Claude Certified Developer",
    "spine": "Developer",
    "level": "Professional",
-   "status": "soon",
+   "status": "live",
    "summary": "Operating Claude applications, agents and coding-agent fleets in production.",
+   "updated": "2026-12-13",
+   "questions": 150,
+   "bank": {
+    "source": "questions.en.json",
+    "translations": {
+     "vi": "questions.vi.json"
+    }
+   },
+   "exam": {
+    "questions": 70,
+    "minutes": 120,
+    "note": "Practice preset: 70 questions in 120 minutes, following the published exam guide."
+   },
+   "storageKey": "panic-ccdvp-v1",
    "guide": {
     "source": "guide/index.json"
    }

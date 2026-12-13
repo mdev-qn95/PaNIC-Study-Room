@@ -300,7 +300,7 @@ function navRender() {
   $('questionGrid').querySelectorAll('[data-go]').forEach(b => b.onclick = () => { go(+b.dataset.go); closeSidebar(); });
   const cur = $('questionGrid').querySelector('.current'); if (cur && !$('sidebar').classList.contains('open')) cur.scrollIntoView({block:'nearest'});
 }
-function feedback(q, v) { const split = isClassification(q), en = split ? paragraphs(q.explanation) : [q.explanation], vn = split ? paragraphs(v.explanation || '') : [v.explanation || '']; return `<div class="feedback-copy" lang="en">${en.map(t => `<p>${esc(t)}</p>`).join('')}</div>${state.vi && v.explanation ? `<div class="vi feedback-copy" lang="vi">${vn.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}`; }
+function feedback(q, v) { const split = isClassification(q), blocks = t => t.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean), en = split ? paragraphs(q.explanation) : blocks(q.explanation), vn = split ? paragraphs(v.explanation || '') : blocks(v.explanation || ''); return `<div class="feedback-copy" lang="en">${en.map(t => `<p>${esc(t)}</p>`).join('')}</div>${state.vi && v.explanation ? `<div class="vi feedback-copy" lang="vi">${vn.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}`; }
 /* Count a newly completed answer toward today's goal and streak. */
 function countAnswer(q, a) {
   const beforeGoal = STORE.today().n < STORE.prefs().goal;
